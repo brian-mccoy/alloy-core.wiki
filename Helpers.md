@@ -1,8 +1,12 @@
 Alloy Core comes with a few functions available to aid in your development.
 
+## _log
+
 `_log( $array );` 
 
 A wrapper for `error_log()` that will print strings, arrays or objects to the system error log.
+
+## core_get_fields
 
 `core_get_fields( $key='', $prefix='', $fields=array(), $single=false )`
 
