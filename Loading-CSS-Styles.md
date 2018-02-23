@@ -1,5 +1,5 @@
 ## Adding Styles
-* Store your CSS files under `assets/css` in your theme.
+* Store your CSS files under `assets/styles` in your theme.
 
 ## Loading Styles
 * Inside your theme open `/app/assets/css-assets.php`
@@ -12,3 +12,14 @@
 If you simply need to load a CSS file you can do:
 
 ```php
+load_css( _templateURL . '/assets/styles/application.css' );
+```
+
+Let's say you need to define the "handle" and "version" parameters. You'd simply define the arguments parameter:
+
+```php
+load_css( _templateURL . '/assets/styles/application.css', [
+	'handle' => 'foo',
+	'ver' => '2.0'
+] );
+```
