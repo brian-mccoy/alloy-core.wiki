@@ -100,3 +100,32 @@ _log( $field_group );
 ```
 
 ## Examples
+
+### Text
+
+`[ 'text', 'Text Field' ]`
+
+### Textarea
+
+`[ 'textarea', 'Textarea Field' ]`
+
+### Image
+
+```php
+[ 'image', 'Background Image', [
+	'return_format' => 'url',
+	'instructions' => 'Dimensions: 800x200. Recommended format: JPG'
+] ]
+```
+
+### Select Field
+
+```php
+[ 'select', 'Pick an option', [
+	'choices' => [
+		'pickme' => 'Pick me!',
+		'nopickme' => 'No pick me!'
+	]
+] ]
+```
+
