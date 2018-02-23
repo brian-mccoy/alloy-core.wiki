@@ -7,6 +7,10 @@
 * If `handle` is not defined as an arg the URL parameter will be used.
 * If `ver` is not defined as an arg the theme version will be used.
 
+## Cache Busting
+
+If you don't define "ver" then it will append the theme version to your CSS file's URL. You can use this for cache busting - simply bump the version number of your theme.
+
 ## Examples
 
 If you simply need to load a CSS file you can do:
