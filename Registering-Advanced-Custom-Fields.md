@@ -82,3 +82,21 @@ $fields = [
 ```
 
 Now we would grab the value of the field using `get_field('contact_form_code')`. The third parameter can contain any additional parameter that's not field type or label.
+
+## Registering your field group
+
+Now that you have set your group options and defined some fields you can register them together:
+
+```php
+$field_group = core_register_field_group( 'contact-acf', $group_args, $fields );
+```
+
+`core_register_field_group` takes your group settings and your fields and registers them through ACF. The first parameter must be unique to this field group - typically you can name it after what ever you are working on. If it isn't unique then you could have conflicts if your fields have the same names.
+
+**Pro tip:** If you're having trouble with your custom fields you can log the output of `core_register_field_group` to get more information. Going off of our example above:
+
+```php
+_log( $field_group );
+```
+
+## Examples
