@@ -37,3 +37,14 @@ $social = core_get_fields( 'option', '', array(
 ```
 
 The above example would return the value for Facebook URL if you echoed out `$social`.
+
+## Constants
+
+Alloy Core defines the following constants to cache them for use through out your theme:
+
+`_blogURL`: The URL of your website.
+`_templateDir`: The path to your theme.
+`_templateURL`: The URL to your theme.
+`_coreDir`: The path to Alloy Core's core directory.
+`_appDir`: The path to Alloy Core's app directory.
+`_themeVer`: The path to Alloy Core's core directory.
