@@ -16,7 +16,8 @@ $fields = core_get_fields( $this->obj_id, 'hero_', array(
 	'sub_heading',
 	'description',
 	'background_image'
-) );```
+) );
+```
 
 `$key` is the object you are retrieving fields from. Some examples would be the page ID, or if it's an option "option". 
 `$prefix` is good for if you have a lot of fields that belong to the same section. In the example above we are loading the fields for a hero section and every field is prefixed with `hero_` like `hero_heading`.
