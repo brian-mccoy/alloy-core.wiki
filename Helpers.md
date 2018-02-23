@@ -1,0 +1,1 @@
+* `_log( $array );` - a wrapper for `error_log()` that will print strings, arrays or objects to the system error log.
