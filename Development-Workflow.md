@@ -17,7 +17,7 @@ new Template_About( $post->ID );
 
 ## Create your Twig template file
 
-In the `views` directory of your theme create `template-about.twig`:
+In the `views` directory of your theme create a file called `template-about.twig`:
 
 ```twig
 {% extends "base.twig" %}
@@ -25,3 +25,25 @@ In the `views` directory of your theme create `template-about.twig`:
 
 {% endblock %}
 ```
+
+## Set up your custom fields
+
+In the `app/custom-fields` directory create a file called `template-about.acf.php`:
+
+```php
+<?php
+
+$group_args = [
+	'title'          => 'About Page Options',
+	'location_is'    => [ 'page_template', 'template-about.php' ],
+	'hide_on_screen' => [ 'the_content' ]
+];
+
+$fields = [
+	
+];
+
+$field_group = core_register_field_group( 'about-acf', $group_args, $fields );
+```
+
+Be sure to set your field group arguments and give `core_register_field_group`'s first parameter a unique key.
