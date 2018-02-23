@@ -9,7 +9,7 @@
 
 ## Cache Busting
 
-If you don't define "ver" then it will append the theme version to your CSS file's URL. You can use this for cache busting - simply bump the version number of your theme.
+If you don't define "ver" then it will append the theme version to your JavaScript file's URL. You can use this for cache busting - simply bump the version number of your theme.
 
 ## Examples
 
