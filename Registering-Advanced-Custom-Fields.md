@@ -25,7 +25,7 @@ $group_args = [
 
 You can see we set `hide_on_screen` to `the_content` since we won't have any content sections on the contact page.
 
-### Setting the Location
+### Setting the location
 
 Alloy Core makes it easy to set your location if it's a one to one set up through a `location_is` parameter. For example, if you just need to set it to the front page you'd do:
 
@@ -55,3 +55,30 @@ Where it gets complicated is when you need multiple location rules. To do that y
 ]
 ```
 
+## Adding Fields
+
+Once you have your group set up you can begin adding fields in. For our working example it's a very simple contact page so we just need somewhere for them to add their form code:
+
+```php
+$fields = [
+	[ 'textarea', 'Form Code' ]
+];
+```
+
+The syntax for adding fields is really quite simple. By default you just need to define a field type and a field label:
+
+`[ 'field_type', 'field_label' ]`
+
+In our "Form Code" example above Alloy Core would grab the label and convert it to "form_code". So you would be able to grab it with PHP like this:
+
+`$formcode = get_field('form_code');`
+
+There is an optional third parameter which is an array of additional parameters. For example let's say we don't want to grab the field using `form_code`. Let's say we want it to be more specific:
+
+```php
+$fields = [
+	[ 'textarea', 'Form Code', [ 'name' => 'contact_form_code' ] ]
+];
+```
+
+Now we would grab the value of the field using `get_field('contact_form_code')`. The third parameter can contain any additional parameter that's not field type or label.
