@@ -129,3 +129,52 @@ _log( $field_group );
 ] ]
 ```
 
+### Repeater Field
+
+```php
+[ 'repeater', 'Files', [
+	'sub_fields' => [
+		[ 'text', 'File URL' ],
+		[ 'textarea', 'File Description' ]
+	],
+	'max' => 4,
+	'layout' => 'block',
+	'button_label' => 'Add Link or File'
+] ]
+```
+
+### Flexible Content
+
+```php
+[ 'flexible_content', 'Content Blocks 123', [
+	'button_label' => 'Add Block',
+	'layouts' => [
+
+		[ 'Hero', [
+			'display' => 'block',
+			'sub_fields' => [
+
+				[ 'text', 'Heading' ],
+				[ 'textarea', 'Description' ]
+
+			]
+		] ],
+
+		[ 'Intro', [
+			'layout' => 'block',
+			'sub_fields' => [
+
+				[ 'text', 'Heading' ],
+				[ 'textarea', 'Description' ]
+
+			]
+		] ]
+
+	]
+] ]
+```
+
+## Tips
+
+* The ACF PHP documentation isn't comprehensive. If you're ever stuck on what parameters a field needs you can quickly through a field together in the WordPress GUI and then export it as JSON or generate it as PHP. This will show you all of the parameters available to that field. Be sure to delete it from the WordPress GUI after.
+* Be sure to prefix fields where needed. For example if a page has an intro section and a team section and they both have a "heading" you can't have both fields just be `[ 'text', 'Heading' ]` this will cause one to be overwritten by the other. Instead you would do `[ 'text', 'Heading', [ 'name' => 'intro_heading' ] ]` and `[ 'text', 'Heading', [ 'name' => 'team_heading' ] ]`
